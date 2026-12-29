@@ -1,0 +1,79 @@
+<div class="product-detail">
+    @if (loading()) {
+        <div class="loading">Cargando producto...</div>
+    } @else if (error()) {
+        <div class="error">
+            <p>{{ error() }}</p>
+            <button class="btn btn-primary" (click)="goBack()" type="button">
+                Volver al catálogo
+            </button>
+        </div>
+    } @else if (product()) {
+        <div class="detail-container">
+            <button class="back-btn" (click)="goBack()" type="button">
+                ← Volver
+            </button>
+
+            <div class="detail-content">
+                <div class="image-section">
+                    <img 
+                        [src]="product()!.urlImagen || 'assets/images/no-image.png'" 
+                        [alt]="product()!.name"
+                        class="product-image"
+                        (error)="onImageError($event)"
+                    />
+                </div>
+
+                <div class="info-section">
+                    <h1 class="product-title">{{ product()!.name }}</h1>
+                    <div class="product-code">Código: {{ product()!.code }}</div>
+
+                    <div class="product-price">
+                        {{ product()!.price | currency:'USD':'symbol':'1.2-2' }}
+                    </div>
+
+                    <div class="product-description">
+                        <h3>Descripción</h3>
+                        <p>{{ product()!.description || 'Sin descripción disponible' }}</p>
+                    </div>
+
+                    <div class="actions">
+                        <div class="quantity-selector">
+                            <button 
+                                class="qty-btn"
+                                (click)="decreaseQuantity()"
+                                [disabled]="quantity() <= 1"
+                                type="button"
+                            >
+                                -
+                            </button>
+                            <span class="qty-value">{{ quantity() }}</span>
+                            <button 
+                                class="qty-btn"
+                                (click)="increaseQuantity()"
+                                type="button"
+                            >
+                                +
+                            </button>
+                        </div>
+
+                        <button 
+                            class="btn btn-primary btn-large"
+                            (click)="addToCart()"
+                            type="button"
+                        >
+                            Agregar al carrito
+                        </button>
+                    </div>
+
+                    @if (isInCart()) {
+                        <div class="in-cart-message">
+                            ✓ Este producto está en tu carrito
+                            <a routerLink="/cart">Ver carrito</a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+</div>

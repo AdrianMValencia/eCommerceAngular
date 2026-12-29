@@ -1,0 +1,54 @@
+<div class="cart-item">
+    <a [routerLink]="['/products', item().product.id]" class="item-image">
+        <img 
+            [src]="item().product.urlImagen || 'assets/images/no-image.png'" 
+            [alt]="item().product.name"
+            (error)="onImageError($event)"
+        />
+    </a>
+
+    <div class="item-info">
+        <h3 class="item-name">
+            <a [routerLink]="['/products', item().product.id]">{{ item().product.name }}</a>
+        </h3>
+        <p class="item-code">Código: {{ item().product.code }}</p>
+        <p class="item-price">{{ item().product.price | currency:'USD':'symbol':'1.2-2' }}</p>
+    </div>
+
+    <div class="item-quantity">
+        <button 
+            class="qty-btn"
+            (click)="decreaseQuantity.emit(item())"
+            type="button"
+        >
+            -
+        </button>
+        <input 
+            type="number" 
+            class="qty-input"
+            [value]="item().quantity"
+            (change)="onQuantityChange($event)"
+            min="1"
+        />
+        <button 
+            class="qty-btn"
+            (click)="increaseQuantity.emit(item())"
+            type="button"
+        >
+            +
+        </button>
+    </div>
+
+    <div class="item-subtotal">
+        {{ item().product.price * item().quantity | currency:'USD':'symbol':'1.2-2' }}
+    </div>
+
+    <button 
+        class="remove-btn"
+        (click)="removeItem.emit(item())"
+        type="button"
+        title="Eliminar"
+    >
+        ✕
+    </button>
+</div>

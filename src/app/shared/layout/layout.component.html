@@ -1,26 +1,27 @@
-<div class="min-h-screen flex flex-col bg-gray-50">
-  <!-- Header -->
-  <header class="bg-white shadow">
-    <div class="container mx-auto px-4 py-4 flex justify-between items-center">
-      <div class="text-2xl font-bold text-gray-800">eCommerce</div>
-      <nav class="space-x-4">
-        <a href="#" class="text-gray-600 hover:text-blue-600">Inicio</a>
-        <a href="#" class="text-gray-600 hover:text-blue-600">Productos</a>
-        <a href="#" class="text-gray-600 hover:text-blue-600">Carrito</a>
-        <a href="#" class="text-gray-600 hover:text-blue-600">Contacto</a>
+<div class="app-layout">
+  <header class="app-header">
+    <div class="container">
+      <a routerLink="/" class="logo">🛒 eCommerce</a>
+      <nav class="nav-menu">
+        <a routerLink="/products" routerLinkActive="active">Productos</a>
+        <a routerLink="/orders" routerLinkActive="active">Mis Pedidos</a>
+        <a routerLink="/cart" routerLinkActive="active" class="cart-link">
+          Carrito
+          @if (cartService.itemCount() > 0) {
+            <span class="cart-badge">{{ cartService.itemCount() }}</span>
+          }
+        </a>
       </nav>
     </div>
   </header>
 
-  <!-- Main Content -->
-  <main class="flex-1 container mx-auto px-4 py-8">
-    <ng-content></ng-content>
+  <main class="app-main">
+    <router-outlet></router-outlet>
   </main>
 
-  <!-- Footer -->
-  <footer class="bg-white border-t mt-8">
-    <div class="container mx-auto px-4 py-4 text-center text-gray-500 text-sm">
-      © 2026 eCommerce. Todos los derechos reservados.
+  <footer class="app-footer">
+    <div class="container">
+      <p>© 2026 eCommerce. Todos los derechos reservados.</p>
     </div>
   </footer>
 </div>

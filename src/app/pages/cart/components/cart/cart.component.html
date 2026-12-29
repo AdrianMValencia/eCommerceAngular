@@ -1,0 +1,68 @@
+<div class="cart-page">
+    <div class="page-header">
+        <h1>Carrito de Compras</h1>
+    </div>
+
+    @if (items().length === 0) {
+        <div class="empty-cart">
+            <div class="empty-icon">🛒</div>
+            <h2>Tu carrito está vacío</h2>
+            <p>Agrega productos desde nuestro catálogo</p>
+            <a routerLink="/products" class="btn btn-primary">
+                Ver Productos
+            </a>
+        </div>
+    } @else {
+        <div class="cart-content">
+            <div class="cart-items">
+                @for (item of items(); track item.product.id) {
+                    <app-cart-item 
+                        [item]="item"
+                        (increaseQuantity)="handleIncreaseQuantity($event)"
+                        (decreaseQuantity)="handleDecreaseQuantity($event)"
+                        (updateQuantity)="handleUpdateQuantity($event)"
+                        (removeItem)="handleRemoveItem($event)"
+                    />
+                }
+            </div>
+
+            <div class="cart-summary">
+                <h2>Resumen del Pedido</h2>
+
+                <div class="summary-row">
+                    <span>Productos ({{ itemCount() }})</span>
+                    <span>{{ subtotal() | currency:'USD':'symbol':'1.2-2' }}</span>
+                </div>
+
+                <div class="summary-row summary-total">
+                    <span>Total</span>
+                    <span>{{ total() | currency:'USD':'symbol':'1.2-2' }}</span>
+                </div>
+
+                <button 
+                    class="btn btn-primary btn-block"
+                    (click)="proceedToCheckout()"
+                    type="button"
+                >
+                    Proceder al Pago
+                </button>
+
+                <button 
+                    class="btn btn-secondary btn-block"
+                    routerLink="/products"
+                    type="button"
+                >
+                    Continuar Comprando
+                </button>
+
+                <button 
+                    class="btn btn-danger btn-block"
+                    (click)="clearCart()"
+                    type="button"
+                >
+                    Vaciar Carrito
+                </button>
+            </div>
+        </div>
+    }
+</div>

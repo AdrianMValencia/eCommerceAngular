@@ -1,0 +1,45 @@
+<div class="orders-page">
+    <div class="page-header">
+        <h1>Mis Pedidos</h1>
+    </div>
+
+    @if (loading()) {
+        <div class="loading">Cargando pedidos...</div>
+    } @else if (error()) {
+        <div class="error">{{ error() }}</div>
+    } @else if (orders().length === 0) {
+        <div class="no-orders">
+            <h2>No tienes pedidos aún</h2>
+            <p>Realiza tu primer pedido desde nuestro catálogo</p>
+            <a routerLink="/products" class="btn btn-primary">
+                Ver Productos
+            </a>
+        </div>
+    } @else {
+        <div class="orders-list">
+            @for (order of orders(); track order.id) {
+                <div class="order-card">
+                    <div class="order-header">
+                        <div class="order-info">
+                            <h3>Pedido #{{ order.id }}</h3>
+                            <span class="order-date">{{ order.orderDate | date:'dd/MM/yyyy HH:mm' }}</span>
+                        </div>
+                        <span 
+                            class="order-status"
+                            [class.status-confirmed]="order.orderState === OrderState.Confirmed"
+                            [class.status-cancelled]="order.orderState === OrderState.Cancelled"
+                        >
+                            {{ getOrderStateName(order.orderState) }}
+                        </span>
+                    </div>
+                    <div class="order-body">
+                        <div class="order-total">
+                            <span>Total:</span>
+                            <span class="total-amount">{{ order.total | currency:'USD':'symbol':'1.2-2' }}</span>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

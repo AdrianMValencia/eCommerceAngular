@@ -1,0 +1,26 @@
+<div class="product-card">
+    <a [routerLink]="['/products', product().id]" class="product-image-link">
+        <img 
+            [src]="product().urlImagen || 'assets/images/no-image.png'" 
+            [alt]="product().name"
+            class="product-image"
+            (error)="onImageError($event)"
+        />
+    </a>
+    <div class="product-info">
+        <h3 class="product-name">
+            <a [routerLink]="['/products', product().id]">{{ product().name }}</a>
+        </h3>
+        <p class="product-description">{{ product().description || 'Sin descripción' }}</p>
+        <div class="product-footer">
+            <span class="product-price">{{ product().price | currency:'USD':'symbol':'1.2-2' }}</span>
+            <button 
+                class="btn btn-primary"
+                (click)="addToCart.emit(product())"
+                type="button"
+            >
+                Agregar al carrito
+            </button>
+        </div>
+    </div>
+</div>

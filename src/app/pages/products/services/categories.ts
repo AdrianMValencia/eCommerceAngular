@@ -1,8 +1,8 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable, signal } from '@angular/core';
-import { environment } from '../../../environments/environment';
-import { BaseApiResponse } from '../models/base-api-response.interface';
+import { BaseApiResponse } from '../../../shared/models/base-api-response.interface';
 import { CreateCategoryRequest, GetAllCategoriesResponse, UpdateCategoryRequest } from '../models/categories.interface';
+import { environment } from '../../../../environments/environment';
 
 @Injectable({
   providedIn: 'root',
